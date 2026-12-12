@@ -1,0 +1,9 @@
+# Build outputs
+*.exe
+*.syso
+*.tmp
+
+# Local user data and backups
+prompts_data.json
+prompts_trash.json
+prompts_backup_*.json

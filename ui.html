@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>提示词工程</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
+<style>
+:root {
+--bg-canvas: #F3F5FA;
+--glass-bg: rgba(255, 255, 255, 0.64);
+--glass-bg-hover: rgba(255, 255, 255, 0.82);
+--glass-bg-strong: rgba(255, 255, 255, 0.78);
+--glass-border: rgba(255, 255, 255, 0.90);
+--glass-edge-outer: rgba(15, 23, 42, 0.06);
+--glass-shadow:
+0 10px 30px rgba(15, 23, 42, 0.055),
+0 2px 6px rgba(15, 23, 42, 0.03),
+inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+inset 0 -1px 0 rgba(255, 255, 255, 0.50),
+inset 1px 0 0 rgba(255, 255, 255, 0.65),
+inset -1px 0 0 rgba(255, 255, 255, 0.40);
+--glass-shadow-hover:
+0 14px 36px rgba(0, 122, 255, 0.09),
+0 4px 10px rgba(15, 23, 42, 0.045),
+inset 0 1.5px 0 rgba(255, 255, 255, 1),
+inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+--glass-sheet-shadow:
+0 28px 72px rgba(15, 23, 42, 0.14),
+0 8px 20px rgba(15, 23, 42, 0.06),
+inset 0 2px 0 rgba(255, 255, 255, 0.98),
+inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+--text-primary: #1D1D1F;
+--text-secondary: #6E6E73;
+--text-tertiary: #8E8E93;
+--accent: #007AFF;
+--accent-hover: #0066D6;
+--accent-soft: rgba(0, 122, 255, 0.10);
+--danger: #FF3B30;
+--danger-soft: rgba(255, 59, 48, 0.10);
+--success: #34C759;
+--pin-color: #FF9500;
+--radius-xl: 28px;
+--radius-lg: 20px;
+--radius-md: 15px;
+--radius-pill: 999px;
+--spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+html, body {
+height: 100%;
+font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+color: var(--text-primary);
+background: var(--bg-canvas);
+overflow-x: hidden;
+user-select: none;
+}
+/* iOS Liquid Glass Luminous Pearl Ambient Mesh */
+.ambient-backdrop {
+position: fixed;
+inset: 0;
+z-index: 0;
+overflow: hidden;
+pointer-events: none;
+background: radial-gradient(circle at 18% 12%, #FFFFFF 0%, #F2F5FB 52%, #ECEFF8 100%);
+}
+.orb {
+position: absolute;
+border-radius: 50%;
+filter: blur(85px);
+opacity: 0.72;
+will-change: transform;
+}
+.orb-1 {
+width: 520px; height: 520px;
+top: -140px; left: -100px;
+background: radial-gradient(circle, rgba(168, 212, 255, 0.65), rgba(214, 234, 255, 0.12) 70%);
+animation: floatOrb1 18s ease-in-out infinite alternate;
+}
+.orb-2 {
+width: 480px; height: 480px;
+top: 40px; right: -120px;
+background: radial-gradient(circle, rgba(212, 198, 255, 0.52), rgba(235, 228, 255, 0.10) 70%);
+animation: floatOrb2 22s ease-in-out infinite alternate;
+}
+.orb-3 {
+width: 460px; height: 460px;
+bottom: -160px; left: 28%;
+background: radial-gradient(circle, rgba(186, 240, 232, 0.48), rgba(255, 236, 214, 0.15) 70%);
+animation: floatOrb3 20s ease-in-out infinite alternate;
+}
+@keyframes floatOrb1 {
+0% { transform: translate(0, 0) scale(1); }
+100% { transform: translate(45px, 32px) scale(1.07); }
+}
+@keyframes floatOrb2 {
+0% { transform: translate(0, 0) scale(1); }
+100% { transform: translate(-38px, 42px) scale(1.05); }
+}
+@keyframes floatOrb3 {
+0% { transform: translate(0, 0) scale(1); }
+100% { transform: translate(30px, -35px) scale(1.08); }
+}
+/* Main App Container */
+.app-shell {
+position: relative;
+z-index: 1;
+max-width: 840px;
+margin: 0 auto;
+padding: 28px 24px 64px;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+gap: 18px;
+}
+/* Liquid Glass Reusable Surface */
+.glass {
+background: var(--glass-bg);
+backdrop-filter: blur(28px) saturate(190%);
+-webkit-backdrop-filter: blur(28px) saturate(190%);
+border: 1px solid var(--glass-border);
+box-shadow: var(--glass-shadow);
+position: relative;
+}
+/* Specular Rim Refraction Highlight */
+.glass::before {
+content: "";
+position: absolute;
+inset: 0;
+border-radius: inherit;
+padding: 1px;
+background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.20) 45%, rgba(255,255,255,0.70) 100%);
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+pointer-events: none;
+}
+/* Top Header */
+.top-bar {
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+gap: 16px;
+padding: 4px 2px 2px;
+}
+.brand-group {
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+.brand-eyebrow {
+font-size: 11.5px;
+font-weight: 600;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(--accent);
+opacity: 0.9;
+}
+.brand-title {
+font-size: 30px;
+font-weight: 700;
+letter-spacing: -0.025em;
+color: var(--text-primary);
+line-height: 1.15;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.count-pill {
+font-size: 13px;
+font-weight: 600;
+color: var(--text-secondary);
+padding: 3px 11px;
+border-radius: var(--radius-pill);
+background: rgba(255, 255, 255, 0.68);
+border: 1px solid rgba(255, 255, 255, 0.92);
+box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 #fff;
+vertical-align: middle;
+}
+.header-actions {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+/* Glass Buttons */
+.btn-glass {
+appearance: none;
+border: 1px solid var(--glass-border);
+background: rgba(255, 255, 255, 0.68);
+backdrop-filter: blur(22px) saturate(180%);
+-webkit-backdrop-filter: blur(22px) saturate(180%);
+color: var(--text-primary);
+font-family: inherit;
+font-size: 13.5px;
+font-weight: 600;
+padding: 9px 15px;
+border-radius: var(--radius-pill);
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+transition: transform 0.28s var(--spring), background 0.2s ease, box-shadow 0.25s ease, color 0.2s ease;
+}
+.btn-glass:hover {
+background: rgba(255, 255, 255, 0.90);
+transform: translateY(-1px);
+box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 #fff;
+}
+.btn-glass:active {
+transform: scale(0.96);
+}
+.btn-icon-only {
+width: 38px;
+height: 38px;
+padding: 0;
+justify-content: center;
+}
+.btn-primary {
+background: linear-gradient(180deg, rgba(24, 138, 255, 0.92) 0%, rgba(0, 118, 245, 0.94) 100%);
+color: #FFFFFF;
+border: 1px solid rgba(255, 255, 255, 0.45);
+box-shadow:
+0 8px 22px rgba(0, 122, 255, 0.28),
+0 2px 5px rgba(0, 122, 255, 0.16),
+inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
+}
+.btn-primary:hover {
+background: linear-gradient(180deg, rgba(16, 132, 255, 0.98) 0%, rgba(0, 108, 232, 0.98) 100%);
+color: #FFFFFF;
+box-shadow:
+0 10px 26px rgba(0, 122, 255, 0.34),
+inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+}
+.btn-danger {
+color: var(--danger);
+background: rgba(255, 255, 255, 0.72);
+}
+.btn-danger:hover {
+background: rgba(255, 59, 48, 0.10);
+border-color: rgba(255, 59, 48, 0.28);
+color: var(--danger);
+}
+/* Search & Filter Floating Dock */
+.toolbar-glass {
+border-radius: 22px;
+padding: 12px 14px;
+display: flex;
+flex-direction: column;
+gap: 11px;
+}
+.search-wrap {
+position: relative;
+display: flex;
+align-items: center;
+}
+.search-icon {
+position: absolute;
+left: 14px;
+color: var(--text-tertiary);
+pointer-events: none;
+display: flex;
+}
+.search-input {
+width: 100%;
+height: 42px;
+padding: 0 38px 0 40px;
+border-radius: var(--radius-pill);
+border: 1px solid rgba(255, 255, 255, 0.88);
+background: rgba(255, 255, 255, 0.58);
+color: var(--text-primary);
+font-family: inherit;
+font-size: 14.5px;
+outline: none;
+box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 0 rgba(255, 255, 255, 0.85);
+transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-input::placeholder {
+color: var(--text-tertiary);
+}
+.search-input:focus {
+background: rgba(255, 255, 255, 0.88);
+border-color: rgba(0, 122, 255, 0.42);
+box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.10), inset 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.search-clear {
+position: absolute;
+right: 10px;
+width: 24px;
+height: 24px;
+border-radius: 50%;
+border: none;
+background: rgba(142, 142, 147, 0.22);
+color: #fff;
+display: none;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+font-size: 12px;
+}
+.search-clear.visible {
+display: flex;
+}
+.filter-pills {
+display: flex;
+align-items: center;
+gap: 7px;
+flex-wrap: wrap;
+}
+.pill-tab {
+appearance: none;
+border: 1px solid rgba(255, 255, 255, 0.82);
+background: rgba(255, 255, 255, 0.45);
+color: var(--text-secondary);
+font-family: inherit;
+font-size: 12.5px;
+font-weight: 600;
+padding: 5px 13px;
+border-radius: var(--radius-pill);
+cursor: pointer;
+transition: all 0.24s var(--spring);
+}
+.pill-tab:hover {
+background: rgba(255, 255, 255, 0.82);
+color: var(--text-primary);
+}
+.pill-tab.active {
+background: rgba(0, 122, 255, 0.13);
+border-color: rgba(0, 122, 255, 0.30);
+color: var(--accent);
+box-shadow: 0 2px 8px rgba(0, 122, 255, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+/* Title-Only Prompt List */
+.prompt-list {
+display: flex;
+flex-direction: column;
+gap: 11px;
+}
+.prompt-row {
+border-radius: 19px;
+padding: 15px 16px 15px 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+cursor: pointer;
+transition: transform 0.32s var(--spring), background 0.22s ease, box-shadow 0.28s ease;
+}
+.prompt-row:hover {
+background: var(--glass-bg-hover);
+transform: translateY(-2px) scale(1.004);
+box-shadow: var(--glass-shadow-hover);
+}
+.prompt-row:active {
+transform: scale(0.99);
+}
+.row-left {
+display: flex;
+align-items: center;
+gap: 12px;
+min-width: 0;
+flex: 1;
+}
+.row-dot {
+width: 9px;
+height: 9px;
+border-radius: 50%;
+flex-shrink: 0;
+background: linear-gradient(135deg, #007AFF, #5AC8FA);
+box-shadow: 0 0 0 3.5px rgba(0, 122, 255, 0.12);
+}
+.row-dot.pinned {
+background: linear-gradient(135deg, #FF9500, #FFCC00);
+box-shadow: 0 0 0 3.5px rgba(255, 149, 0, 0.16);
+}
+.row-title-wrap {
+display: flex;
+align-items: center;
+gap: 9px;
+min-width: 0;
+flex: 1;
+}
+.row-title {
+font-size: 15.5px;
+font-weight: 600;
+color: var(--text-primary);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+letter-spacing: -0.01em;
+}
+.row-tag {
+flex-shrink: 0;
+font-size: 11.5px;
+font-weight: 600;
+color: var(--text-secondary);
+background: rgba(15, 23, 42, 0.045);
+border: 1px solid rgba(255, 255, 255, 0.72);
+padding: 2.5px 9px;
+border-radius: var(--radius-pill);
+}
+.row-right {
+display: flex;
+align-items: center;
+gap: 8px;
+flex-shrink: 0;
+}
+.row-divider {
+width: 1px;
+height: 18px;
+background: rgba(15, 23, 42, 0.16);
+border-radius: 1px;
+flex-shrink: 0;
+margin: 0 2px;
+}
+.row-meta {
+font-size: 12px;
+color: var(--text-tertiary);
+font-variant-numeric: tabular-nums;
+margin-right: 4px;
+}
+.quick-copy-btn {
+appearance: none;
+border: 1px solid rgba(255, 255, 255, 0.90);
+background: rgba(255, 255, 255, 0.74);
+color: var(--accent);
+font-family: inherit;
+font-size: 12.5px;
+font-weight: 600;
+padding: 6px 13px;
+border-radius: var(--radius-pill);
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+box-shadow: 0 2px 8px rgba(15, 23, 42, 0.045), inset 0 1px 0 #fff;
+transition: all 0.22s var(--spring);
+}
+.quick-copy-btn:hover {
+background: var(--accent);
+color: #fff;
+border-color: rgba(255, 255, 255, 0.4);
+box-shadow: 0 6px 16px rgba(0, 122, 255, 0.25);
+transform: scale(1.03);
+}
+.quick-copy-btn:active {
+transform: scale(0.95);
+}
+.quick-copy-btn.copied {
+background: var(--success);
+color: #fff;
+border-color: rgba(255, 255, 255, 0.4);
+}
+.chevron-icon {
+color: var(--text-tertiary);
+opacity: 0.65;
+display: flex;
+transition: transform 0.22s var(--spring), opacity 0.2s ease;
+}
+.prompt-row:hover .chevron-icon {
+transform: translateX(2px);
+opacity: 1;
+color: var(--accent);
+}
+/* Empty State */
+.empty-state {
+border-radius: 24px;
+padding: 54px 24px;
+text-align: center;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 10px;
+}
+.empty-icon {
+width: 54px;
+height: 54px;
+border-radius: 16px;
+background: rgba(0, 122, 255, 0.09);
+color: var(--accent);
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 4px;
+}
+.empty-title {
+font-size: 16.5px;
+font-weight: 600;
+color: var(--text-primary);
+}
+.empty-sub {
+font-size: 13.5px;
+color: var(--text-secondary);
+}
+/* Footer Hint */
+.footer-hint {
+margin-top: auto;
+padding-top: 10px;
+text-align: center;
+font-size: 12px;
+color: var(--text-tertiary);
+display: flex;
+justify-content: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+/* iOS Liquid Glass Detail / Edit Sheet Modal */
+.sheet-backdrop {
+position: fixed;
+inset: 0;
+z-index: 50;
+background: rgba(226, 232, 244, 0.42);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 24px;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.26s ease;
+}
+.sheet-backdrop.open {
+opacity: 1;
+pointer-events: auto;
+}
+.sheet-card {
+width: 100%;
+max-width: 740px;
+max-height: 86vh;
+border-radius: var(--radius-xl);
+background: rgba(255, 255, 255, 0.78);
+backdrop-filter: blur(40px) saturate(210%);
+-webkit-backdrop-filter: blur(40px) saturate(210%);
+border: 1.5px solid rgba(255, 255, 255, 0.96);
+box-shadow: var(--glass-sheet-shadow);
+display: flex;
+flex-direction: column;
+overflow: hidden;
+transform: translateY(24px) scale(0.96);
+transition: transform 0.36s var(--spring);
+position: relative;
+}
+.sheet-backdrop.open .sheet-card {
+transform: translateY(0) scale(1);
+}
+.sheet-header {
+padding: 20px 22px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.22) 100%);
+}
+.sheet-title-area {
+display: flex;
+align-items: center;
+gap: 10px;
+min-width: 0;
+flex: 1;
+}
+.sheet-heading {
+font-size: 19px;
+font-weight: 700;
+color: var(--text-primary);
+letter-spacing: -0.02em;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+.sheet-close {
+width: 32px;
+height: 32px;
+border-radius: 50%;
+border: 1px solid rgba(255, 255, 255, 0.90);
+background: rgba(142, 142, 147, 0.14);
+color: var(--text-secondary);
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+flex-shrink: 0;
+transition: all 0.2s ease;
+}
+.sheet-close:hover {
+background: rgba(142, 142, 147, 0.26);
+color: var(--text-primary);
+}
+.sheet-body {
+padding: 20px 22px;
+overflow-y: auto;
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 14px;
+user-select: text;
+}
+/* Custom Ultra-Thin iOS Scrollbar */
+.sheet-body::-webkit-scrollbar,
+.prompt-textarea::-webkit-scrollbar {
+width: 6px;
+}
+.sheet-body::-webkit-scrollbar-thumb,
+.prompt-textarea::-webkit-scrollbar-thumb {
+background: rgba(15, 23, 42, 0.14);
+border-radius: 99px;
+}
+.sheet-body::-webkit-scrollbar-track,
+.prompt-textarea::-webkit-scrollbar-track {
+background: transparent;
+}
+/* Read Mode Content Surface */
+.prompt-read-box {
+background: rgba(255, 255, 255, 0.66);
+border: 1px solid rgba(255, 255, 255, 0.92);
+border-radius: 18px;
+padding: 18px 20px;
+font-size: 14.5px;
+line-height: 1.78;
+color: var(--text-primary);
+white-space: pre-wrap;
+word-break: break-word;
+box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.035);
+min-height: 180px;
+}
+/* Form Inputs in Edit/Create Mode */
+.form-row {
+display: grid;
+grid-template-columns: 1fr 180px;
+gap: 12px;
+}
+.field-group {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.field-label {
+font-size: 12px;
+font-weight: 600;
+color: var(--text-secondary);
+padding-left: 4px;
+}
+.glass-input, .prompt-textarea {
+width: 100%;
+border-radius: 15px;
+border: 1px solid rgba(15, 23, 42, 0.09);
+background: rgba(255, 255, 255, 0.78);
+color: var(--text-primary);
+font-family: inherit;
+font-size: 14.5px;
+outline: none;
+transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.glass-input {
+height: 42px;
+padding: 0 14px;
+}
+.prompt-textarea {
+min-height: 280px;
+padding: 14px 16px;
+line-height: 1.72;
+resize: vertical;
+}
+.glass-input:focus, .prompt-textarea:focus {
+background: #FFFFFF;
+border-color: rgba(0, 122, 255, 0.50);
+box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.11);
+}
+.pin-toggle-row {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 13.5px;
+color: var(--text-secondary);
+cursor: pointer;
+width: fit-content;
+padding: 2px 4px;
+}
+.pin-toggle-row input {
+accent-color: var(--accent);
+width: 16px;
+height: 16px;
+cursor: pointer;
+}
+.sheet-footer {
+padding: 14px 22px 18px;
+border-top: 1px solid rgba(15, 23, 42, 0.06);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+background: rgba(255, 255, 255, 0.45);
+}
+.sheet-stats {
+font-size: 12.5px;
+color: var(--text-tertiary);
+font-variant-numeric: tabular-nums;
+}
+.sheet-actions {
+display: flex;
+align-items: center;
+gap: 9px;
+}
+/* Dynamic Island Floating Toast */
+.toast-island {
+position: fixed;
+top: 18px;
+left: 50%;
+transform: translateX(-50%) translateY(-80px) scale(0.88);
+z-index: 100;
+background: rgba(255, 255, 255, 0.86);
+backdrop-filter: blur(30px) saturate(200%);
+-webkit-backdrop-filter: blur(30px) saturate(200%);
+border: 1.5px solid rgba(255, 255, 255, 0.98);
+box-shadow:
+0 14px 36px rgba(15, 23, 42, 0.12),
+0 2px 6px rgba(15, 23, 42, 0.05),
+inset 0 1.5px 0 #FFFFFF;
+padding: 10px 18px;
+border-radius: var(--radius-pill);
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 13.5px;
+font-weight: 600;
+color: var(--text-primary);
+pointer-events: none;
+opacity: 0;
+transition: transform 0.42s var(--spring), opacity 0.28s ease;
+}
+.toast-island.show {
+transform: translateX(-50%) translateY(0) scale(1);
+opacity: 1;
+}
+.toast-check {
+width: 20px;
+height: 20px;
+border-radius: 50%;
+background: var(--success);
+color: #fff;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+/* Confirm Delete Inline Bar */
+.delete-confirm-pill {
+display: none;
+align-items: center;
+gap: 8px;
+background: rgba(255, 59, 48, 0.09);
+border: 1px solid rgba(255, 59, 48, 0.24);
+padding: 5px 10px 5px 13px;
+border-radius: var(--radius-pill);
+font-size: 12.5px;
+font-weight: 600;
+color: var(--danger);
+}
+.delete-confirm-pill.show {
+display: inline-flex;
+}
+.btn-confirm-del {
+background: var(--danger);
+color: #fff;
+border: none;
+border-radius: var(--radius-pill);
+padding: 4px 11px;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+}
+.btn-cancel-del {
+background: transparent;
+color: var(--text-secondary);
+border: none;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+padding: 4px 6px;
+}
+@media (max-width: 640px) {
+.app-shell { padding: 18px 14px 48px; }
+.form-row { grid-template-columns: 1fr; }
+.row-meta { display: none; }
+}
+/* Drag & Manual Reorder Controls */
+.drag-handle {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 22px;
+height: 28px;
+margin-left: -6px;
+color: var(--text-tertiary);
+opacity: 0.45;
+cursor: grab;
+flex-shrink: 0;
+border-radius: 8px;
+transition: opacity 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.prompt-row:hover .drag-handle {
+opacity: 0.9;
+color: var(--text-secondary);
+}
+.drag-handle:active {
+cursor: grabbing;
+}
+.prompt-row.dragging {
+opacity: 0.42;
+transform: scale(0.985);
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+.prompt-row.drop-before {
+box-shadow: 0 -3px 0 0 var(--accent), var(--glass-shadow-hover);
+}
+.prompt-row.drop-after {
+box-shadow: 0 3px 0 0 var(--accent), var(--glass-shadow-hover);
+}
+.order-btns {
+display: inline-flex;
+align-items: center;
+gap: 3px;
+opacity: 0;
+transition: opacity 0.2s ease;
+}
+.prompt-row:hover .order-btns,
+.prompt-row:focus-within .order-btns {
+opacity: 1;
+}
+.order-btn {
+appearance: none;
+width: 26px;
+height: 26px;
+border-radius: 50%;
+border: 1px solid rgba(255, 255, 255, 0.88);
+background: rgba(255, 255, 255, 0.65);
+color: var(--text-secondary);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+transition: all 0.18s var(--spring);
+}
+.order-btn:hover:not(:disabled) {
+background: rgba(0, 122, 255, 0.12);
+color: var(--accent);
+border-color: rgba(0, 122, 255, 0.30);
+transform: scale(1.06);
+}
+.order-btn:disabled {
+opacity: 0.28;
+cursor: default;
+}
+/* Fast GPU-friendly luminous pearl backdrop & compact high-density layout */
+.ambient-backdrop {
+background:
+radial-gradient(circle at 12% 10%, rgba(168, 212, 255, 0.42) 0%, rgba(214, 234, 255, 0) 46%),
+radial-gradient(circle at 88% 14%, rgba(212, 198, 255, 0.36) 0%, rgba(235, 228, 255, 0) 44%),
+radial-gradient(circle at 46% 96%, rgba(186, 240, 232, 0.36) 0%, rgba(255, 236, 214, 0) 48%),
+linear-gradient(180deg, #F8FAFE 0%, #EFF3FA 100%);
+}
+.orb { display: none; }
+.glass {
+backdrop-filter: blur(18px) saturate(180%);
+-webkit-backdrop-filter: blur(18px) saturate(180%);
+}
+.app-shell {
+max-width: 880px;
+padding: 16px 20px 24px;
+gap: 11px;
+}
+.top-bar {
+padding: 2px 2px 0;
+}
+.brand-eyebrow {
+font-size: 10.5px;
+}
+.brand-title {
+font-size: 24px;
+}
+.count-pill {
+font-size: 12px;
+padding: 2px 9px;
+}
+.btn-glass {
+font-size: 13px;
+padding: 7px 13px;
+}
+.btn-icon-only {
+width: 34px;
+height: 34px;
+}
+.toolbar-glass {
+border-radius: 18px;
+padding: 9px 11px;
+gap: 8px;
+}
+.search-input {
+height: 36px;
+font-size: 13.5px;
+padding: 0 34px 0 36px;
+}
+.search-icon {
+left: 12px;
+}
+.pill-tab {
+font-size: 12px;
+padding: 4px 11px;
+}
+.prompt-list {
+gap: 6px;
+}
+.prompt-row {
+border-radius: 13px;
+padding: 8px 11px 8px 13px;
+gap: 10px;
+}
+.prompt-row:hover {
+transform: translateY(-1px);
+}
+.drag-handle {
+width: 18px;
+height: 22px;
+margin-left: -4px;
+}
+.row-left {
+gap: 9px;
+}
+.row-dot {
+width: 7.5px;
+height: 7.5px;
+box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12);
+}
+.row-dot.pinned {
+box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.16);
+}
+.row-title {
+font-size: 14px;
+}
+.row-tag {
+font-size: 11px;
+padding: 1.5px 8px;
+}
+.row-meta {
+font-size: 11.5px;
+}
+.quick-copy-btn {
+font-size: 12px;
+padding: 4px 10px;
+gap: 4px;
+}
+.order-btn {
+width: 23px;
+height: 23px;
+}
+.footer-hint {
+padding-top: 6px;
+font-size: 11.5px;
+}
+/* iOS Liquid Glass Category Dropdown Combobox */
+.cat-combo {
+position: relative;
+display: flex;
+align-items: center;
+}
+.cat-combo .glass-input {
+padding-right: 34px;
+}
+.cat-toggle-btn {
+position: absolute;
+right: 6px;
+width: 28px;
+height: 28px;
+border: none;
+border-radius: 50%;
+background: transparent;
+color: var(--text-tertiary);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: transform 0.22s var(--spring), background 0.18s ease, color 0.18s ease;
+}
+.cat-toggle-btn:hover {
+background: rgba(15, 23, 42, 0.06);
+color: var(--text-primary);
+}
+.cat-combo.open .cat-toggle-btn {
+transform: rotate(180deg);
+color: var(--accent);
+}
+.cat-dropdown {
+position: absolute;
+top: calc(100% + 6px);
+left: 0;
+right: 0;
+z-index: 80;
+max-height: 210px;
+overflow-y: auto;
+padding: 6px;
+border-radius: 16px;
+background: rgba(255, 255, 255, 0.90);
+backdrop-filter: blur(28px) saturate(200%);
+-webkit-backdrop-filter: blur(28px) saturate(200%);
+border: 1.5px solid rgba(255, 255, 255, 0.98);
+box-shadow:
+0 16px 38px rgba(15, 23, 42, 0.13),
+0 3px 10px rgba(15, 23, 42, 0.06),
+inset 0 1.5px 0 #FFFFFF;
+opacity: 0;
+transform: translateY(-6px) scale(0.98);
+pointer-events: none;
+transition: opacity 0.18s ease, transform 0.24s var(--spring);
+}
+.cat-combo.open .cat-dropdown {
+opacity: 1;
+transform: translateY(0) scale(1);
+pointer-events: auto;
+}
+.cat-option {
+width: 100%;
+border: none;
+background: transparent;
+color: var(--text-primary);
+font-family: inherit;
+font-size: 13.5px;
+font-weight: 500;
+padding: 7px 10px;
+border-radius: 10px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+text-align: left;
+transition: background 0.15s ease, color 0.15s ease;
+}
+.cat-option:hover {
+background: rgba(0, 122, 255, 0.10);
+color: var(--accent);
+}
+.cat-option.selected {
+background: rgba(0, 122, 255, 0.12);
+color: var(--accent);
+font-weight: 600;
+}
+.cat-option.muted {
+color: var(--text-tertiary);
+font-size: 12.5px;
+}
+.cat-option.create-new {
+color: var(--accent);
+font-weight: 600;
+border-top: 1px solid rgba(15, 23, 42, 0.06);
+margin-top: 4px;
+padding-top: 8px;
+border-radius: 0 0 10px 10px;
+}
+/* Far-Right Inline Delete Button & In-Place Confirm Morph */
+.row-del-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+.row-del-btn {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.88;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.24s var(--spring), background 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+.prompt-row:hover .row-del-btn,
+.row-del-btn:focus-visible {
+  opacity: 1;
+}
+.row-del-btn:hover {
+  background: rgba(255, 59, 48, 0.12);
+  border-color: rgba(255, 59, 48, 0.30);
+  color: var(--danger);
+  transform: scale(1.06);
+}
+.row-del-btn:active {
+  transform: scale(0.92);
+}
+.row-del-wrap.confirming .row-del-btn {
+  display: none;
+}
+.row-del-confirm {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 59, 48, 0.10);
+  border: 1px solid rgba(255, 59, 48, 0.26);
+  box-shadow: 0 3px 10px rgba(255, 59, 48, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  animation: confirmPopIn 0.24s var(--spring) both;
+}
+.row-del-wrap.confirming .row-del-confirm {
+  display: inline-flex;
+}
+@keyframes confirmPopIn {
+  0% { opacity: 0; transform: scale(0.78); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.row-del-yes,
+.row-del-no {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring), background 0.16s ease, box-shadow 0.16s ease;
+}
+.row-del-yes {
+  background: var(--danger);
+  color: #fff;
+  box-shadow: 0 2px 7px rgba(255, 59, 48, 0.34);
+}
+.row-del-yes:hover {
+  background: #E62E24;
+  transform: scale(1.08);
+}
+.row-del-yes:active {
+  transform: scale(0.92);
+}
+.row-del-no {
+  background: rgba(255, 255, 255, 0.90);
+  color: var(--text-secondary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.row-del-no:hover {
+  background: #fff;
+  color: var(--text-primary);
+  transform: scale(1.08);
+}
+.row-del-no:active {
+  transform: scale(0.92);
+}
+/* Silky Smooth Row Collapse Animation */
+.prompt-row.deleting,
+.trash-item.removing {
+  pointer-events: none;
+  overflow: hidden !important;
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-top 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-bottom 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-bottom 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+    border-width 0.30s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.btn-glass.btn-icon-only {
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  justify-content: center;
+  align-items: center;
+}
+.btn-glass.btn-icon-only svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+/* Header Recycle Bin Button & Badge */
+.btn-trash-entry {
+  position: relative;
+}
+.trash-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--danger);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(255, 59, 48, 0.35), 0 0 0 1.5px rgba(255, 255, 255, 0.92);
+  display: none;
+  pointer-events: none;
+}
+.trash-badge.visible {
+  display: inline-block;
+}
+/* Recycle Bin Sheet Modal */
+.trash-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #FF3B30, #FF9500);
+  box-shadow: 0 0 0 3.5px rgba(255, 59, 48, 0.14);
+}
+.trash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.trash-item {
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.045), inset 0 1px 0 #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.trash-item-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.trash-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.trash-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trash-item-preview {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.trash-item-meta {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trash-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.btn-trash-restore {
+  appearance: none;
+  border: 1px solid rgba(0, 122, 255, 0.24);
+  background: rgba(0, 122, 255, 0.09);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s var(--spring);
+}
+.btn-trash-restore:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.24);
+  transform: scale(1.03);
+}
+.btn-trash-restore:active {
+  transform: scale(0.95);
+}
+.btn-trash-perm {
+  appearance: none;
+  border: 1px solid rgba(255, 59, 48, 0.22);
+  background: rgba(255, 59, 48, 0.08);
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s var(--spring);
+}
+.btn-trash-perm:hover {
+  background: rgba(255, 59, 48, 0.16);
+  border-color: rgba(255, 59, 48, 0.36);
+  transform: scale(1.03);
+}
+.btn-trash-perm:active {
+  transform: scale(0.95);
+}
+.trash-perm-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+.trash-perm-wrap.confirming .btn-trash-perm {
+  display: none;
+}
+.trash-perm-wrap.confirming .row-del-confirm {
+  display: inline-flex;
+}
+.trash-empty {
+  padding: 44px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+</style>
+</head>
+<body>
+  <div class="ambient-backdrop">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Floating iOS Dynamic Toast -->
+  <div id="toast" class="toast-island" role="status" aria-live="polite">
+    <span class="toast-check">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+    <span id="toastText">已复制到剪贴板</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-eyebrow">Prompt Studio</span>
+        <h1 class="brand-title">
+          提示词工程
+          <span id="totalCount" class="count-pill">0 条</span>
+        </h1>
+      </div>
+      <div class="header-actions">
+        <button id="btnTrash" class="btn-glass btn-icon-only btn-trash-entry" title="回收站">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          <span id="trashBadge" class="trash-badge">0</span>
+        </button>
+        <button id="btnNew" class="btn-glass btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          新建提示词
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating Liquid Glass Search & Category Bar -->
+    <section class="toolbar-glass glass">
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input id="searchInput" class="search-input" type="text" placeholder="搜索提示词标题或分类…（Ctrl + F）" autocomplete="off" />
+        <button id="searchClear" class="search-clear" title="清除搜索">✕</button>
+      </div>
+      <div id="filterPills" class="filter-pills"></div>
+    </section>
+
+    <!-- Title-Only Prompt List -->
+    <main id="promptList" class="prompt-list" aria-label="提示词标题列表"></main>
+
+    <footer class="footer-hint">
+      <span>点击标题直接编辑</span>
+      <span>•</span>
+      <span>点击右侧「复制」随时一键复制全文</span>
+      <span>•</span>
+      <span>支持拖拽或 ↑↓ 手动调整顺序</span>
+    </footer>
+  </div>
+
+  <!-- Hidden file input for JSON import -->
+  <input id="importFileInput" type="file" accept=".json,application/json" style="display:none" />
+
+  <!-- Liquid Glass Direct-Edit Sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true">
+    <div class="sheet-card">
+      <div class="sheet-header">
+        <div class="sheet-title-area">
+          <span id="sheetDot" class="row-dot"></span>
+          <h2 id="sheetHeading" class="sheet-heading">编辑提示词</h2>
+        </div>
+        <button id="btnCloseSheet" class="sheet-close" title="关闭（Esc）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="editBody" class="sheet-body">
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="inputTitle">提示词标题</label>
+            <input id="inputTitle" class="glass-input" type="text" placeholder="例如：学术论文润色专家" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inputCategory">分类标签（可选）</label>
+            <div id="catCombo" class="cat-combo">
+              <input id="inputCategory" class="glass-input" type="text" placeholder="选择或输入分类" autocomplete="off" />
+              <button id="btnCatToggle" type="button" class="cat-toggle-btn" title="展开分类列表">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div id="catDropdown" class="cat-dropdown" role="listbox"></div>
+            </div>
+          </div>
+        </div>
+        <div class="field-group" style="flex:1">
+          <label class="field-label" for="inputContent">提示词详细内容</label>
+          <textarea id="inputContent" class="prompt-textarea" placeholder="在此输入或粘贴你的长提示词内容…"></textarea>
+        </div>
+        <label class="pin-toggle-row">
+          <input id="inputPinned" type="checkbox" />
+          <span>置顶到列表最上方</span>
+        </label>
+      </div>
+
+      <div class="sheet-footer">
+        <div id="sheetStats" class="sheet-stats">0 字</div>
+
+        <div id="editActions" class="sheet-actions">
+          <div id="deleteConfirm" class="delete-confirm-pill">
+            <span>确认删除？</span>
+            <button id="btnConfirmDelete" class="btn-confirm-del">删除</button>
+            <button id="btnCancelDelete" class="btn-cancel-del">取消</button>
+          </div>
+          <button id="btnDelete" class="btn-glass btn-danger">删除</button>
+          <button id="btnCopyDetail" class="btn-glass">
+            <svg width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            复制全文
+          </button>
+          <button id="btnSave" class="btn-glass btn-primary">保存（Ctrl+S）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Liquid Glass Recycle Bin Modal -->
+  <div id="trashBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="回收站">
+    <div class="sheet-card">
+      <div class="sheet-header">
+        <div class="sheet-title-area">
+          <span class="trash-dot"></span>
+          <h2 class="sheet-heading">回收站</h2>
+          <span id="trashCountPill" class="count-pill">0 条</span>
+        </div>
+        <button id="btnCloseTrash" class="sheet-close" title="关闭（Esc）">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <div id="trashList" class="trash-list"></div>
+      </div>
+
+      <div class="sheet-footer">
+        <div class="sheet-stats">删除的提示词暂存于此，可随时复原或永久删除</div>
+        <div class="sheet-actions">
+          <div id="emptyTrashConfirm" class="delete-confirm-pill">
+            <span>确认清空？</span>
+            <button id="btnConfirmEmptyTrash" class="btn-confirm-del">清空</button>
+            <button id="btnCancelEmptyTrash" class="btn-cancel-del">取消</button>
+          </div>
+          <button id="btnEmptyTrash" class="btn-glass btn-danger">清空回收站</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  let prompts = /*__INITIAL_PROMPTS__*/[];
+  let trash = /*__INITIAL_TRASH__*/[];
+  let isTrashOpen = false;
+  let activeCategory = "全部";
+  let searchQuery = "";
+  let currentPrompt = null;
+  let isSheetOpen = false;
+  let toastTimer = null;
+  let draggedId = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    totalCount: $("totalCount"),
+    searchInput: $("searchInput"),
+    searchClear: $("searchClear"),
+    filterPills: $("filterPills"),
+    promptList: $("promptList"),
+    sheetBackdrop: $("sheetBackdrop"),
+    sheetDot: $("sheetDot"),
+    sheetHeading: $("sheetHeading"),
+    inputTitle: $("inputTitle"),
+    inputCategory: $("inputCategory"),
+    inputContent: $("inputContent"),
+    inputPinned: $("inputPinned"),
+    sheetStats: $("sheetStats"),
+    btnDelete: $("btnDelete"),
+    deleteConfirm: $("deleteConfirm"),
+    catCombo: $("catCombo"),
+    btnCatToggle: $("btnCatToggle"),
+    catDropdown: $("catDropdown"),
+    toast: $("toast"),
+    toastText: $("toastText"),
+    importFileInput: $("importFileInput"),
+    btnTrash: $("btnTrash"),
+    trashBadge: $("trashBadge"),
+    trashBackdrop: $("trashBackdrop"),
+    trashCountPill: $("trashCountPill"),
+    trashList: $("trashList"),
+    btnEmptyTrash: $("btnEmptyTrash"),
+    emptyTrashConfirm: $("emptyTrashConfirm"),
+  };
+
+  function showToast(msg) {
+    els.toastText.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      els.toast.classList.remove("show");
+    }, 2200);
+  }
+
+  async function copyText(text, label) {
+    let copied = false;
+    try {
+      if (typeof window.nativeCopyText === "function") {
+        await window.nativeCopyText(text);
+        copied = true;
+      }
+    } catch (_) {}
+
+    if (!copied) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        copied = true;
+      }
+    }
+    if (copied) {
+      const shortLabel = label && label.length > 16 ? label.slice(0, 16) + "…" : label;
+      showToast(shortLabel ? `已复制「${shortLabel}」` : "已复制到剪贴板");
+    }
+  }
+
+  async function loadTrash() {
+    try {
+      if (typeof window.nativeListTrash === "function") {
+        const data = await window.nativeListTrash();
+        trash = Array.isArray(data) ? data : [];
+      }
+    } catch (_) {
+      trash = [];
+    }
+    updateTrashBadge();
+    if (isTrashOpen) renderTrashList();
+  }
+
+  function updateTrashBadge() {
+    const n = trash.length;
+    els.trashBadge.textContent = n > 99 ? "99+" : String(n);
+    els.trashBadge.classList.toggle("visible", n > 0);
+    els.trashCountPill.textContent = `${n} 条`;
+    els.btnEmptyTrash.style.display = n > 0 ? "inline-flex" : "none";
+    if (n === 0) els.emptyTrashConfirm.classList.remove("show");
+  }
+
+  function closeAllRowDeleteConfirms(exceptEl) {
+    document.querySelectorAll(".row-del-wrap.confirming, .trash-perm-wrap.confirming").forEach((w) => {
+      if (w !== exceptEl) w.classList.remove("confirming");
+    });
+  }
+
+  function formatDeletedTime(ts) {
+    if (!ts) return "";
+    const d = new Date(ts);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())} 删除`;
+  }
+
+  async function animateCollapseElement(el, gapPx) {
+    const h = el.offsetHeight;
+    el.style.height = h + "px";
+    el.style.boxSizing = "border-box";
+    void el.offsetHeight;
+    el.classList.add(el.classList.contains("prompt-row") ? "deleting" : "removing");
+    el.style.opacity = "0";
+    el.style.transform = "translateX(28px) scale(0.97)";
+    el.style.height = "0px";
+    el.style.paddingTop = "0px";
+    el.style.paddingBottom = "0px";
+    el.style.borderWidth = "0px";
+    if (gapPx) el.style.marginBottom = `-${gapPx}px`;
+    await new Promise((r) => setTimeout(r, 300));
+  }
+
+  async function softDeleteFromRow(row, p) {
+    const animPromise = animateCollapseElement(row, 6);
+    let ok = false;
+    try {
+      await window.nativeDeletePrompt(p.id);
+      ok = true;
+    } catch (_) {
+      ok = false;
+    }
+    await animPromise;
+    if (ok) {
+      await Promise.all([loadPrompts(), loadTrash()]);
+      showToast("已移入回收站");
+    } else {
+      await loadPrompts();
+      showToast("删除失败");
+    }
+  }
+
+  function openTrashSheet() {
+    closeAllRowDeleteConfirms(null);
+    els.emptyTrashConfirm.classList.remove("show");
+    isTrashOpen = true;
+    renderTrashList();
+    els.trashBackdrop.classList.add("open");
+    loadTrash();
+  }
+
+  function closeTrashSheet() {
+    els.trashBackdrop.classList.remove("open");
+    els.emptyTrashConfirm.classList.remove("show");
+    closeAllRowDeleteConfirms(null);
+    isTrashOpen = false;
+  }
+
+  function renderTrashList() {
+    updateTrashBadge();
+    els.trashList.innerHTML = "";
+    if (!trash.length) {
+      const empty = document.createElement("div");
+      empty.className = "trash-empty";
+      empty.innerHTML = `
+        <div class="empty-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+        <div class="empty-title">回收站是空的</div>
+        <div class="empty-sub">删除的提示词会暂存在这里，随时可以复原或永久删除</div>
+      `;
+      els.trashList.appendChild(empty);
+      return;
+    }
+
+    trash.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "trash-item";
+      card.dataset.id = item.id;
+
+      const main = document.createElement("div");
+      main.className = "trash-item-main";
+
+      const head = document.createElement("div");
+      head.className = "trash-item-head";
+
+      const titleEl = document.createElement("span");
+      titleEl.className = "trash-item-title";
+      titleEl.textContent = item.title;
+      head.appendChild(titleEl);
+
+      if (item.category) {
+        const tag = document.createElement("span");
+        tag.className = "row-tag";
+        tag.textContent = item.category;
+        head.appendChild(tag);
+      }
+
+      const preview = document.createElement("div");
+      preview.className = "trash-item-preview";
+      preview.textContent = item.content || "（无正文内容）";
+
+      const meta = document.createElement("div");
+      meta.className = "trash-item-meta";
+      meta.textContent = `${(item.content || "").length} 字${item.deletedAt ? " · " + formatDeletedTime(item.deletedAt) : ""}`;
+
+      main.appendChild(head);
+      main.appendChild(preview);
+      main.appendChild(meta);
+
+      const actions = document.createElement("div");
+      actions.className = "trash-item-actions";
+
+      const restoreBtn = document.createElement("button");
+      restoreBtn.className = "btn-trash-restore";
+      restoreBtn.title = "复原到提示词列表";
+      restoreBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>复原</span>`;
+      restoreBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const animP = animateCollapseElement(card, 9);
+        let ok = false;
+        try {
+          await window.nativeRestorePrompt(item.id);
+          ok = true;
+        } catch (_) {}
+        await animP;
+        if (ok) {
+          await Promise.all([loadPrompts(), loadTrash()]);
+          showToast("已复原提示词");
+        } else {
+          await loadTrash();
+          showToast("复原失败");
+        }
+      });
+
+      const permWrap = document.createElement("div");
+      permWrap.className = "trash-perm-wrap";
+
+      const permBtn = document.createElement("button");
+      permBtn.className = "btn-trash-perm";
+      permBtn.title = "永久删除";
+      permBtn.textContent = "永久删除";
+      permBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeAllRowDeleteConfirms(permWrap);
+        permWrap.classList.add("confirming");
+      });
+
+      const permConfirm = document.createElement("div");
+      permConfirm.className = "row-del-confirm";
+
+      const permYes = document.createElement("button");
+      permYes.className = "row-del-yes";
+      permYes.title = "确认永久删除";
+      permYes.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      permYes.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const animP = animateCollapseElement(card, 9);
+        let ok = false;
+        try {
+          await window.nativePermanentDeletePrompt(item.id);
+          ok = true;
+        } catch (_) {}
+        await animP;
+        if (ok) {
+          await loadTrash();
+          showToast("已永久删除");
+        } else {
+          await loadTrash();
+          showToast("永久删除失败");
+        }
+      });
+
+      const permNo = document.createElement("button");
+      permNo.className = "row-del-no";
+      permNo.title = "取消";
+      permNo.innerHTML = `<svg width="15.5" height="15.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+      permNo.addEventListener("click", (e) => {
+        e.stopPropagation();
+        permWrap.classList.remove("confirming");
+      });
+
+      permConfirm.appendChild(permYes);
+      permConfirm.appendChild(permNo);
+      permWrap.appendChild(permBtn);
+      permWrap.appendChild(permConfirm);
+
+      actions.appendChild(restoreBtn);
+      actions.appendChild(permWrap);
+
+      card.appendChild(main);
+      card.appendChild(actions);
+      els.trashList.appendChild(card);
+    });
+  }
+
+  async function loadPrompts() {
+    try {
+      const data = await window.nativeListPrompts();
+      prompts = Array.isArray(data) ? data : [];
+    } catch (err) {
+      prompts = [];
+      showToast("读取提示词失败");
+    }
+    renderAll();
+  }
+
+  async function persistOrder() {
+    const ids = prompts.map((p) => p.id);
+    try {
+      const updated = await window.nativeReorderPrompts(ids);
+      if (Array.isArray(updated)) prompts = updated;
+    } catch (_) {
+      showToast("保存排序失败");
+    }
+    renderList();
+  }
+
+  async function movePromptByStep(id, delta) {
+    const visible = getFilteredPrompts();
+    const vIdx = visible.findIndex((p) => p.id === id);
+    const targetVIdx = vIdx + delta;
+    if (vIdx < 0 || targetVIdx < 0 || targetVIdx >= visible.length) return;
+
+    const targetId = visible[targetVIdx].id;
+    const fromFull = prompts.findIndex((p) => p.id === id);
+    const toFull = prompts.findIndex((p) => p.id === targetId);
+    if (fromFull < 0 || toFull < 0) return;
+
+    const [moved] = prompts.splice(fromFull, 1);
+    prompts.splice(toFull, 0, moved);
+    await persistOrder();
+  }
+
+  async function movePromptRelative(sourceId, targetId, placeAfter) {
+    if (!sourceId || !targetId || sourceId === targetId) return;
+    const fromIdx = prompts.findIndex((p) => p.id === sourceId);
+    if (fromIdx < 0) return;
+    const [moved] = prompts.splice(fromIdx, 1);
+    let toIdx = prompts.findIndex((p) => p.id === targetId);
+    if (toIdx < 0) {
+      prompts.push(moved);
+    } else {
+      if (placeAfter) toIdx += 1;
+      prompts.splice(toIdx, 0, moved);
+    }
+    await persistOrder();
+  }
+
+  function getCategories() {
+    const set = new Set();
+    let hasPinned = false;
+    for (const p of prompts) {
+      if (p.pinned) hasPinned = true;
+      if (p.category) set.add(p.category);
+    }
+    const list = ["全部"];
+    if (hasPinned) list.push("已置顶");
+    return list.concat(Array.from(set));
+  }
+
+  function getFilteredPrompts() {
+    const q = searchQuery.trim().toLowerCase();
+    return prompts.filter((p) => {
+      if (activeCategory === "已置顶" && !p.pinned) return false;
+      if (activeCategory !== "全部" && activeCategory !== "已置顶" && p.category !== activeCategory) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        (p.category && p.category.toLowerCase().includes(q)) ||
+        p.content.toLowerCase().includes(q)
+      );
+    });
+  }
+
+  function renderPills() {
+    const cats = getCategories();
+    if (!cats.includes(activeCategory)) activeCategory = "全部";
+    els.filterPills.innerHTML = "";
+    cats.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.className = "pill-tab" + (cat === activeCategory ? " active" : "");
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        activeCategory = cat;
+        renderAll();
+      });
+      els.filterPills.appendChild(btn);
+    });
+  }
+
+  function clearDropIndicators() {
+    els.promptList.querySelectorAll(".prompt-row").forEach((el) => {
+      el.classList.remove("drop-before", "drop-after");
+    });
+  }
+
+  function renderList() {
+    const list = getFilteredPrompts();
+    els.totalCount.textContent = `${prompts.length} 条`;
+    els.promptList.innerHTML = "";
+
+    if (list.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state glass";
+      empty.innerHTML = `
+        <div class="empty-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <div class="empty-title">${searchQuery ? "没有找到匹配的提示词" : "还没有提示词"}</div>
+        <div class="empty-sub">${searchQuery ? "换个关键词试试，或清空筛选条件" : "点击右上角「新建提示词」，把常用长提示词整理进来"}</div>
+      `;
+      els.promptList.appendChild(empty);
+      return;
+    }
+
+    list.forEach((p, idx) => {
+      const row = document.createElement("article");
+      row.className = "prompt-row glass";
+      row.setAttribute("tabindex", "0");
+      row.setAttribute("draggable", "true");
+      row.dataset.id = p.id;
+
+      row.addEventListener("dragstart", (e) => {
+        draggedId = p.id;
+        row.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", p.id);
+      });
+      row.addEventListener("dragend", () => {
+        draggedId = null;
+        row.classList.remove("dragging");
+        clearDropIndicators();
+      });
+      row.addEventListener("dragover", (e) => {
+        if (!draggedId || draggedId === p.id) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        const rect = row.getBoundingClientRect();
+        const isAfter = e.clientY > rect.top + rect.height / 2;
+        clearDropIndicators();
+        row.classList.add(isAfter ? "drop-after" : "drop-before");
+      });
+      row.addEventListener("dragleave", () => {
+        row.classList.remove("drop-before", "drop-after");
+      });
+      row.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        const sourceId = draggedId || e.dataTransfer.getData("text/plain");
+        const rect = row.getBoundingClientRect();
+        const isAfter = e.clientY > rect.top + rect.height / 2;
+        clearDropIndicators();
+        draggedId = null;
+        await movePromptRelative(sourceId, p.id, isAfter);
+      });
+
+      const left = document.createElement("div");
+      left.className = "row-left";
+
+      const handle = document.createElement("span");
+      handle.className = "drag-handle";
+      handle.title = "按住拖拽调整顺序";
+      handle.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>`;
+      handle.addEventListener("click", (e) => e.stopPropagation());
+
+      const dot = document.createElement("span");
+      dot.className = "row-dot" + (p.pinned ? " pinned" : "");
+      dot.title = p.pinned ? "已置顶" : "";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "row-title-wrap";
+
+      const titleEl = document.createElement("span");
+      titleEl.className = "row-title";
+      titleEl.textContent = p.title;
+      titleWrap.appendChild(titleEl);
+
+      if (p.category) {
+        const tag = document.createElement("span");
+        tag.className = "row-tag";
+        tag.textContent = p.category;
+        titleWrap.appendChild(tag);
+      }
+
+      left.appendChild(handle);
+      left.appendChild(dot);
+      left.appendChild(titleWrap);
+
+      const right = document.createElement("div");
+      right.className = "row-right";
+
+      const orderBtns = document.createElement("div");
+      orderBtns.className = "order-btns";
+
+      const upBtn = document.createElement("button");
+      upBtn.className = "order-btn";
+      upBtn.title = "上移一位";
+      upBtn.disabled = idx === 0;
+      upBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`;
+      upBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        movePromptByStep(p.id, -1);
+      });
+
+      const downBtn = document.createElement("button");
+      downBtn.className = "order-btn";
+      downBtn.title = "下移一位";
+      downBtn.disabled = idx === list.length - 1;
+      downBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+      downBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        movePromptByStep(p.id, 1);
+      });
+
+      orderBtns.appendChild(upBtn);
+      orderBtns.appendChild(downBtn);
+
+      orderBtns.addEventListener("click", (e) => e.stopPropagation());
+
+      const divider = document.createElement("span");
+      divider.className = "row-divider";
+      divider.setAttribute("aria-hidden", "true");
+
+      const meta = document.createElement("span");
+      meta.className = "row-meta";
+      meta.textContent = `${p.content.length} 字`;
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "quick-copy-btn";
+      copyBtn.innerHTML = `
+        <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>复制</span>
+      `;
+      let copyTimer = null;
+      const triggerCopy = async () => {
+        await copyText(p.content, p.title);
+        copyBtn.classList.add("copied");
+        copyBtn.querySelector("span").textContent = "已复制";
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          copyBtn.querySelector("span").textContent = "复制";
+        }, 1200);
+      };
+      copyBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerCopy();
+      });
+
+      const chev = document.createElement("span");
+      chev.className = "chevron-icon";
+      chev.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+      const delWrap = document.createElement("div");
+      delWrap.className = "row-del-wrap";
+      delWrap.addEventListener("click", (e) => e.stopPropagation());
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "row-del-btn";
+      delBtn.type = "button";
+      delBtn.title = "删除";
+      delBtn.setAttribute("aria-label", "删除此条提示词");
+      delBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+      delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeAllRowDeleteConfirms(delWrap);
+        delWrap.classList.add("confirming");
+      });
+
+      const delConfirm = document.createElement("div");
+      delConfirm.className = "row-del-confirm";
+
+      const delYes = document.createElement("button");
+      delYes.className = "row-del-yes";
+      delYes.type = "button";
+      delYes.title = "确认删除";
+      delYes.setAttribute("aria-label", "确认删除");
+      delYes.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      delYes.addEventListener("click", (e) => {
+        e.stopPropagation();
+        softDeleteFromRow(row, p);
+      });
+
+      const delNo = document.createElement("button");
+      delNo.className = "row-del-no";
+      delNo.type = "button";
+      delNo.title = "取消";
+      delNo.setAttribute("aria-label", "取消删除");
+      delNo.innerHTML = `<svg width="15.5" height="15.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+      delNo.addEventListener("click", (e) => {
+        e.stopPropagation();
+        delWrap.classList.remove("confirming");
+      });
+
+      delConfirm.appendChild(delYes);
+      delConfirm.appendChild(delNo);
+      delWrap.appendChild(delBtn);
+      delWrap.appendChild(delConfirm);
+
+      right.appendChild(orderBtns);
+      right.appendChild(divider);
+      right.appendChild(meta);
+      right.appendChild(copyBtn);
+      right.appendChild(chev);
+      right.appendChild(delWrap);
+
+      row.appendChild(left);
+      row.appendChild(right);
+
+      row.addEventListener("click", (e) => {
+        if (e.target.closest(".row-del-wrap")) return;
+        closeAllRowDeleteConfirms(null);
+        const rect = divider.getBoundingClientRect();
+        if (e.clientX >= rect.left + rect.width / 2) {
+          triggerCopy();
+        } else {
+          openEditSheet(p);
+        }
+      });
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") openEditSheet(p);
+      });
+
+      els.promptList.appendChild(row);
+    });
+  }
+
+  function renderAll() {
+    renderPills();
+    renderList();
+  }
+
+  function updateStats(text) {
+    const chars = text.length;
+    const lines = text ? text.split(/\r?\n/).length : 0;
+    els.sheetStats.textContent = `${chars} 字 · ${lines} 行`;
+  }
+
+  function openEditSheet(p) {
+    currentPrompt = p || null;
+    isSheetOpen = true;
+    els.deleteConfirm.classList.remove("show");
+    els.sheetHeading.textContent = p ? "编辑提示词" : "新建提示词";
+    els.sheetDot.className = "row-dot" + (p && p.pinned ? " pinned" : "");
+    els.btnDelete.style.display = p ? "inline-flex" : "none";
+
+    els.inputTitle.value = p ? p.title : "";
+    els.inputCategory.value = p ? (p.category || "") : "";
+    els.inputContent.value = p ? p.content : "";
+    els.inputPinned.checked = p ? !!p.pinned : false;
+    updateStats(els.inputContent.value);
+
+    els.sheetBackdrop.classList.add("open");
+    setTimeout(() => {
+      if (p) {
+        els.inputContent.focus();
+      } else {
+        els.inputTitle.focus();
+      }
+    }, 60);
+  }
+
+  function closeSheet() {
+    els.sheetBackdrop.classList.remove("open");
+    els.deleteConfirm.classList.remove("show");
+    closeCategoryDropdown();
+    isSheetOpen = false;
+  }
+
+  async function saveCurrentPrompt(closeAfter) {
+    const title = els.inputTitle.value.trim();
+    const category = els.inputCategory.value.trim();
+    const content = els.inputContent.value;
+    const pinned = els.inputPinned.checked;
+
+    if (!title) {
+      showToast("请先输入提示词标题");
+      els.inputTitle.focus();
+      return;
+    }
+
+    try {
+      if (currentPrompt) {
+        const updated = await window.nativeUpdatePrompt(currentPrompt.id, { title, category, content, pinned });
+        currentPrompt = updated;
+        await loadPrompts();
+        showToast("已保存修改");
+      } else {
+        const created = await window.nativeCreatePrompt({ title, category, content, pinned });
+        currentPrompt = created;
+        els.sheetHeading.textContent = "编辑提示词";
+        els.btnDelete.style.display = "inline-flex";
+        await loadPrompts();
+        showToast("已创建并保存");
+      }
+      if (closeAfter) closeSheet();
+    } catch (err) {
+      showToast("保存失败，请重试");
+    }
+  }
+
+
+  function getUniqueUserCategories() {
+    const set = new Set();
+    for (const p of prompts) {
+      if (p.category && p.category.trim()) set.add(p.category.trim());
+    }
+    return Array.from(set);
+  }
+
+  function renderCategoryDropdown(filterText) {
+    const currentVal = els.inputCategory.value.trim();
+    const q = (filterText !== undefined ? filterText : "").trim().toLowerCase();
+    const allCats = getUniqueUserCategories();
+    const matched = q ? allCats.filter((c) => c.toLowerCase().includes(q)) : allCats;
+
+    els.catDropdown.innerHTML = "";
+
+    // Clear / no category option
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "cat-option muted" + (currentVal === "" ? " selected" : "");
+    clearBtn.innerHTML = `<span>无分类</span>${currentVal === "" ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ""}`;
+    clearBtn.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      els.inputCategory.value = "";
+      closeCategoryDropdown();
+    });
+    els.catDropdown.appendChild(clearBtn);
+
+    matched.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isSel = currentVal === cat;
+      btn.className = "cat-option" + (isSel ? " selected" : "");
+      btn.innerHTML = `<span></span>${isSel ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ""}`;
+      btn.querySelector("span").textContent = cat;
+      btn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        els.inputCategory.value = cat;
+        closeCategoryDropdown();
+      });
+      els.catDropdown.appendChild(btn);
+    });
+
+    if (currentVal && !allCats.includes(currentVal)) {
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "cat-option create-new";
+      addBtn.textContent = `+ 使用新分类「${currentVal}」`;
+      addBtn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        els.inputCategory.value = currentVal;
+        closeCategoryDropdown();
+      });
+      els.catDropdown.appendChild(addBtn);
+    } else {
+      const newCatBtn = document.createElement("button");
+      newCatBtn.type = "button";
+      newCatBtn.className = "cat-option create-new";
+      newCatBtn.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增分类</span>`;
+      newCatBtn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        suppressCatFocus = true;
+        els.inputCategory.value = "";
+        els.inputCategory.placeholder = "输入新分类名，保存即生效";
+        closeCategoryDropdown();
+        els.inputCategory.focus();
+        setTimeout(() => { suppressCatFocus = false; }, 150);
+      });
+      els.catDropdown.appendChild(newCatBtn);
+    }
+  }
+
+  let suppressCatFocus = false;
+
+  function openCategoryDropdown(showAll) {
+    renderCategoryDropdown(showAll ? "" : els.inputCategory.value);
+    els.catCombo.classList.add("open");
+  }
+
+  function closeCategoryDropdown() {
+    els.catCombo.classList.remove("open");
+  }
+
+  els.inputCategory.addEventListener("focus", () => {
+    if (!suppressCatFocus) openCategoryDropdown(true);
+  });
+  els.inputCategory.addEventListener("click", () => {
+    if (!suppressCatFocus) openCategoryDropdown(true);
+  });
+  els.inputCategory.addEventListener("input", () => openCategoryDropdown(false));
+  els.inputCategory.addEventListener("blur", () => {
+    setTimeout(closeCategoryDropdown, 120);
+  });
+  els.btnCatToggle.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    if (els.catCombo.classList.contains("open")) {
+      closeCategoryDropdown();
+    } else {
+      els.inputCategory.focus();
+      openCategoryDropdown(true);
+    }
+  });
+
+  $("btnNew").addEventListener("click", () => openEditSheet(null));
+  $("btnCloseSheet").addEventListener("click", closeSheet);
+  els.sheetBackdrop.addEventListener("click", (e) => {
+    if (e.target === els.sheetBackdrop) closeSheet();
+  });
+
+  $("btnSave").addEventListener("click", () => saveCurrentPrompt(true));
+
+  $("btnCopyDetail").addEventListener("click", () => {
+    const liveText = els.inputContent.value;
+    const liveTitle = els.inputTitle.value.trim();
+    copyText(liveText, liveTitle);
+  });
+
+  $("btnDelete").addEventListener("click", () => {
+    els.deleteConfirm.classList.toggle("show");
+  });
+  $("btnCancelDelete").addEventListener("click", () => {
+    els.deleteConfirm.classList.remove("show");
+  });
+  $("btnConfirmDelete").addEventListener("click", async () => {
+    if (!currentPrompt) return;
+    try {
+      await window.nativeDeletePrompt(currentPrompt.id);
+      closeSheet();
+      await Promise.all([loadPrompts(), loadTrash()]);
+      showToast("已移入回收站");
+    } catch (_) {
+      showToast("删除失败");
+    }
+  });
+
+  $("btnTrash").addEventListener("click", openTrashSheet);
+  $("btnCloseTrash").addEventListener("click", closeTrashSheet);
+  els.trashBackdrop.addEventListener("click", (e) => {
+    if (e.target === els.trashBackdrop) closeTrashSheet();
+  });
+  $("btnEmptyTrash").addEventListener("click", () => {
+    els.emptyTrashConfirm.classList.toggle("show");
+  });
+  $("btnCancelEmptyTrash").addEventListener("click", () => {
+    els.emptyTrashConfirm.classList.remove("show");
+  });
+  $("btnConfirmEmptyTrash").addEventListener("click", async () => {
+    try {
+      await window.nativeEmptyTrash();
+      els.emptyTrashConfirm.classList.remove("show");
+      await loadTrash();
+      showToast("回收站已清空");
+    } catch (_) {
+      showToast("清空失败");
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".row-del-wrap") && !e.target.closest(".trash-perm-wrap")) {
+      closeAllRowDeleteConfirms(null);
+    }
+  });
+
+  els.inputContent.addEventListener("input", () => updateStats(els.inputContent.value));
+
+  els.searchInput.addEventListener("input", () => {
+    searchQuery = els.searchInput.value;
+    els.searchClear.classList.toggle("visible", searchQuery.length > 0);
+    renderList();
+  });
+  els.searchClear.addEventListener("click", () => {
+    els.searchInput.value = "";
+    searchQuery = "";
+    els.searchClear.classList.remove("visible");
+    renderList();
+    els.searchInput.focus();
+  });
+
+  if ($("btnExport")) {
+    $("btnExport").addEventListener("click", async () => {
+      try {
+        const fileName = await window.nativeExportBackup();
+        showToast(`已导出备份：${fileName}`);
+      } catch (_) {
+        showToast("导出备份失败");
+      }
+    });
+  }
+
+  if ($("btnImport")) {
+    $("btnImport").addEventListener("click", () => els.importFileInput.click());
+  }
+  els.importFileInput.addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const arr = Array.isArray(parsed) ? parsed : [parsed];
+      const count = await window.nativeImportPrompts(arr);
+      await loadPrompts();
+      showToast(`成功导入 ${count} 条提示词`);
+    } catch (_) {
+      showToast("导入失败：无效的 JSON 文件");
+    }
+    e.target.value = "";
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (document.querySelector(".row-del-wrap.confirming, .trash-perm-wrap.confirming")) {
+        closeAllRowDeleteConfirms(null);
+        return;
+      }
+      if (isTrashOpen) {
+        closeTrashSheet();
+        return;
+      }
+      if (isSheetOpen) {
+        if (els.catCombo.classList.contains("open")) { closeCategoryDropdown(); return; }
+        closeSheet();
+      }
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && isSheetOpen) {
+      e.preventDefault();
+      saveCurrentPrompt(false);
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+      e.preventDefault();
+      els.searchInput.focus();
+      els.searchInput.select();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "n") {
+      e.preventDefault();
+      openEditSheet(null);
+    }
+  });
+
+  updateTrashBadge();
+  if (Array.isArray(prompts) && prompts.length > 0) {
+    renderAll();
+  } else {
+    loadPrompts();
+  }
+  if (!Array.isArray(trash) || trash.length === 0) {
+    loadTrash();
+  }
+})();
+</script>
+</body>
+</html>
