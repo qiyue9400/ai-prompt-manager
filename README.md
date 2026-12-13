@@ -8,13 +8,23 @@
 
 Go + Edge WebView2 · 单文件运行 · 液态玻璃界面 · 离线优先 · 适配云盘同步
 
+[![Latest Release](https://img.shields.io/github/v/release/qiyue9400/ai-prompt-manager?style=flat-square&label=Release)](https://github.com/qiyue9400/ai-prompt-manager/releases/latest)
 [![Go Version](https://img.shields.io/badge/Go-1.24-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#构建与测试)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#下载与使用)
 [![Runtime](https://img.shields.io/badge/UI-Edge%20WebView2-0078D7?style=flat-square)](#核心特性)
-[![Binary](https://img.shields.io/badge/Single%20Binary-~2.9%20MB-2EA44F?style=flat-square)](#构建与测试)
+[![Binary](https://img.shields.io/badge/Single%20Binary-~2.9%20MB-2EA44F?style=flat-square)](#下载与使用)
 [![Storage](https://img.shields.io/badge/Storage-Local%20JSON-F59E0B?style=flat-square)](#数据存储与云盘同步)
 
 </div>
+
+---
+
+## 下载与使用
+
+前往 [Releases 页面](https://github.com/qiyue9400/ai-prompt-manager/releases/latest) 下载最新 Windows 单文件可执行程序（或直接下载 [AI-Prompt-Manager-v1.0.0-win-x64.exe](https://github.com/qiyue9400/ai-prompt-manager/releases/download/v1.0.0/AI-Prompt-Manager-v1.0.0-win-x64.exe)），双击即可使用，无需安装或配置 Go 环境。
+
+- 适用系统：Windows 10 / 11（自带或已安装 Microsoft Edge WebView2 Runtime）
+- 首次运行会在 `.exe` 同级目录自动创建 `prompts_data.json` 保存提示词数据，可自由重命名程序文件并放进云盘目录同步。
 
 ---
 
